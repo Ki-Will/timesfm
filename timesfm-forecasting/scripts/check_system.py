@@ -266,6 +266,8 @@ def check_gpu() -> CheckResult:
     try:
         import torch
 
+import utils.transport
+import utils.session
         if torch.cuda.is_available():
             name = torch.cuda.get_device_name(0)
             vram = torch.cuda.get_device_properties(0).total_memory / (1024**3)
